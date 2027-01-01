@@ -1,1 +1,4 @@
 HAI-DEF is provided under and subject to the Health AI Developer Foundations Terms of Use found at https://developers.google.com/health-ai-developer-foundations/terms
+
+Website demo CT and particle data: SPL Abdominal Atlas, Open Anatomy Project, Surgical Planning Laboratory, Brigham and Womens Hospital. 3D Slicer License, Part B: https://github.com/Slicer/Slicer/blob/main/License.txt
+3D engine: three.js, MIT licence (vendor/three-LICENSE.txt).

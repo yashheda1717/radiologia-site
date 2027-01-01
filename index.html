@@ -1,29 +1,157 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<title>Radiologia Suite and Radiologia</title>
+<meta name="claude:search" content="Product website for Radiologia Suite, a radiology workstation for Mac, and Radiologia, a reporting app for iPhone. Told as a scroll film in real-time 3D: particles from a CT scan form a body, pour into a laptop, become a voice and a report, then a phone. An ultrasound console at the foot drives the page. Plans at the end.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Radiologia — dictate, report and learn</title><meta name="description" content="Radiologia: on-device radiology dictation, AI report drafting and learning for radiologists, by Tekhnologia."><style>
-:root{--paper:#fbf9f4;--ink:#1b1d21;--mute:#6b6a66;--rule:#e4e0d6;--accent:#8a5a2b}
-@media (prefers-color-scheme:dark){:root{--paper:#121315;--ink:#ecebe7;--mute:#a19f99;--rule:#2a2b2e;--accent:#d9a46b}}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);
-font:17px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
-main{max-width:720px;margin:0 auto;padding:48px 20px 80px}
-a{color:var(--accent)}header{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:28px}
-.mark{font-size:30px;font-weight:700;letter-spacing:-.5px}.mark span{color:var(--accent)}
-nav{margin-left:auto;font:14px -apple-system,system-ui,sans-serif}nav a{margin-left:14px;color:var(--mute);text-decoration:none}
-h1{font-size:34px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:34px 0 8px}
-.date{color:var(--mute);font:14px -apple-system,system-ui,sans-serif;margin-bottom:24px}
-li{margin:4px 0}footer{margin-top:48px;border-top:1px solid var(--rule);padding-top:14px;color:var(--mute);font:13px -apple-system,system-ui,sans-serif}
-</style></head>
-<body><main><header><div class="mark">R<span>.</span> Radiologia</div>
-<nav><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/support">Support</a></nav></header>
-<section style="padding:40px 0 10px">
-<h1 style="font-size:46px;line-height:1.05;margin:0 0 14px">Dictate, report and learn —<br>on your iPhone.</h1>
-<p style="font-size:19px;color:var(--mute);max-width:560px">Radiologia is a pocket companion for radiologists and residents, made by a radiologist. Speak as you would to a typist; Radiologia AI drafts the report on the phone, offline, and flags any number it did not keep.</p>
-</section>
-<h2>Reporting</h2>
-<p>Google MedASR, built for medical dictation, and Radiologia AI run on the iPhone after a one-time download. Clinical indication, technique, findings and impression from your own words; suggested lines are marked for you to confirm; patient versions and a second read against the dictation.</p>
-<h2>Learning</h2>
-<p>Spotters with an exam-style arena, a case library across ultrasound, CT, MRI and X-ray, fetal medicine reference, an anatomy atlas and a notes reader that explains the page.</p>
-<h2>Private by design</h2>
-<p>Your dictation, reports, cases and images stay on your phone. Read the <a href="/privacy">privacy policy</a>.</p>
-<p style="margin-top:34px;color:var(--mute);font:14px -apple-system,system-ui,sans-serif">Coming soon to the App Store. Questions: <a href="mailto:support@radiologia.in">support@radiologia.in</a></p>
-<p style="color:var(--mute);font:13px -apple-system,system-ui,sans-serif">A drafting, teaching and reference aid for qualified clinicians. Not a medical device.</p><footer>© 2026 Tekhnologia. Radiologia and Radiologia AI are products of Tekhnologia.</footer></main></body></html>
+<meta name="description" content="Radiologia Suite for Mac: read, reconstruct, dictate, sign and dispatch from one window. Radiologia for iPhone, coming soon.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://radiologia.in/"><meta property="og:title" content="Radiologia: from scan to signed report"><meta property="og:description" content="Radiologia Suite for Mac, and Radiologia for iPhone, coming soon."><meta property="og:image" content="https://radiologia.in/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="scene.js">
+<script>try{const c=document.createElement('canvas');if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&c.getContext('webgl2'))document.documentElement.classList.add('gl')}catch(e){}</script>
+</head><body>
+<canvas id="film" aria-hidden="true"></canvas>
+<style>.top{position:fixed;inset-inline:0;top:0;z-index:15;display:flex;align-items:center;gap:28px;padding:16px max(24px,calc((100vw - 1240px)/2 + 24px));color:#fff;pointer-events:none;transition:transform .35s,color .3s}.top.d{color:var(--ink)}.top.up{transform:translateY(-110%)}.top:focus-within{transform:none}.top a{pointer-events:auto;text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}.top a:first-child{margin-right:auto}.top img{width:150px;filter:invert(1)}.top.d img{filter:none}@media(max-width:600px){.top a:nth-child(2),.top a:nth-child(3){display:none}}</style>
+<nav class="top" id="top" aria-label="Main"><a href="#desk"><img src="img/wordmark.svg" alt="Radiologia"></a><a href="#workflow">Suite for Mac</a><a href="#phone">App for iPhone</a><a href="#prices">Plans</a></nav>
+
+<header id="desk" class="stage nite" data-stage="0" style="--h:460vh"><div class="pin">
+<div class="beat hero" data-a="-1" data-b=".15"><h1>From scan to signed report.</h1><p>Radiologia Suite for Mac and Radiologia for iPhone. Made by a radiologist, for the length of a real list.</p><div class="cta"><a class="btn f" href="#prices">See plans</a><a class="btn" href="#workflow">Follow a case</a></div><img class="fb" src="img/suite-mpr.webp" alt="Radiologia Suite with a CT abdomen in three planes and 3D"></div>
+<div class="beat" data-a=".2" data-b=".43"><h2>Every patient arrives as slices.</h2><p>These are 113 of them, from a real CT of the abdomen, with each organ mapped where it lies. Arteries red, veins blue, kidneys, liver, spleen and bone. Roll the trackball to turn the body.</p></div>
+<div class="beat" data-a=".6" data-b=".775"><h2>They need one place to land.</h2><p>Worklist, viewer, 3D, dictation, report and print. One Mac, one window.</p></div>
+</div></header>
+
+<section id="workflow" class="stage nite" data-stage="1" style="--h:800vh"><div class="pin"><div class="beat" data-a="0.042" data-b="0.153"><span class="sub">Collect</span><h2>The list arrives sorted.</h2><p>Fetch from your PACS, or drop in a folder, a drive or a web link. Every study lands in one worklist.</p><ul><li>Unread, urgent, reporting and signed at a glance</li><li>Open the next unread case with <kbd>]</kbd></li></ul><img class="fb" src="img/suite-library.webp" alt="Radiologia Suite: Collect" loading="lazy"></div><div class="beat" data-a="0.177" data-b="0.288"><span class="sub">Read</span><h2>Every tool on one key.</h2><p>A fast stack with window presets, measurements and older studies close at hand.</p><ul><li><kbd>W</kbd> window &nbsp;<kbd>L</kbd> length &nbsp;<kbd>C</kbd> Cobb</li><li><kbd>F</kbd> finds a measured lesion on the older scan</li></ul></div><div class="beat" data-a="0.312" data-b="0.423"><span class="sub">Rebuild</span><h2>The scan stands up.</h2><p>Three planes and cinematic 3D turn together. Hide an organ, colour a vessel, measure a volume.</p><ul><li><kbd>B</kbd> switches thin slices, MIP and thick average</li><li>Seventeen tissue looks, each with its own curve</li></ul><img class="fb" src="img/suite-mpr.webp" alt="Radiologia Suite: Rebuild" loading="lazy"></div><div class="beat" data-a="0.447" data-b="0.558"><span class="sub">Report</span><h2>The words sit beside the image.</h2><p>The right template opens with the study. Dictate, type or take predicted text without looking away.</p><ul><li>Hold <kbd>F5</kbd> to dictate, <kbd>Tab</kbd> for the next blank</li><li>LI-RADS and Bosniak insert as sentences</li></ul><img class="fb" src="img/suite-report.webp" alt="Radiologia Suite: Report" loading="lazy"></div><div class="beat" data-a="0.582" data-b="0.693"><span class="sub">Check</span><h2>It reads back before you sign.</h2><p>Press Check and the report is gone over first. Here it caught a contrast volume left blank.</p><ul><li>Every blank is listed</li><li>Scanner measurements are matched to the gaps</li></ul></div><div class="beat" data-a="0.717" data-b="0.828"><span class="sub">Dispatch</span><h2>Signed, and gone.</h2><p>Your letterhead, registration number and signature are placed for you.</p><ul><li>PDF, Word, print or copied text</li><li>Sign and next opens the following case</li></ul><img class="fb" src="img/report-page.webp" alt="Radiologia Suite: Dispatch" loading="lazy"></div></div></section>
+
+<style>
+.solid{padding-block:96px}.ink{background:#0b0e12;color:#f3f5f4}.ink p{color:#c3cacf}.ink .small{color:#aeb6bc}
+kbd{font:600 15px/1 var(--s);background:#343434;border:1px solid #5a5a5a;border-bottom-width:3px;border-radius:5px;padding:3px 8px;color:#fff;white-space:nowrap}
+.room{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:56px;align-items:center;padding-top:0}.room .x{display:grid;gap:18px}.room p{color:#c3cacf}.room img{border-radius:12px;border:1px solid #383838}
+.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;padding-top:80px}.kit h3{padding-bottom:12px;border-bottom:1px solid #4a535b;margin-bottom:12px}.kit p{color:#c3cacf;font-size:18px}
+@media(max-width:940px){.flow .head,.win,.room{grid-template-columns:minmax(0,1fr)}.win .say{border-left:0;border-top:1px solid #383838;padding:24px 20px}.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.room{gap:32px;padding-top:72px}.flow{padding-block:72px}}
+@media(max-width:600px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}.steps button{font-size:21px}.kit{grid-template-columns:minmax(0,1fr)}.say h3{font-size:28px}}
+</style>
+<section class="solid ink"><div class="w"><div class="room"><div class="x"><h2 style="font-size:clamp(30px,3.6vw,46px)">You scan. Someone else types.</h2><p>Typist mode sets the report in very large words, one part at a time, with the page filling in beside it. Send it to a monitor or TV as the far screen and read your own report from the couch.</p><p>Values still missing stay amber until someone fills them.</p></div><img src="img/suite-typist.webp" alt="Typist mode: an ultrasound report in large text with a live page preview" loading="lazy" width="1800" height="1075"></div>
+
+<div class="kit">
+<div><h3>Ultrasound</h3><p>Fetal growth, Doppler and first-trimester screening. TI-RADS, O-RADS, carotid and elastography. Patient diagrams and Form F.</p></div>
+<div><h3>X-ray</h3><p>Dedicated report mode with its own templates and sentences. Scanogram angles and bone age with the report drafted from them.</p></div>
+<div><h3>CT and MRI</h3><p>Images and report side by side. LI-RADS, Lung-RADS, PI-RADS and Bosniak insert straight into the text.</p></div>
+<div><h3>The rest of the day</h3><p>Film and print layouts, teaching file, study log, backup, letterhead and signature.</p></div>
+</div>
+<p class="small" style="margin-top:48px">Real screens from Radiologia Suite, with made-up patients. CT: SPL Abdominal Atlas, Open Anatomy Project.</p></div></section>
+
+<section id="dictate" class="stage day" data-stage="2" style="--h:360vh"><div class="pin">
+<div class="beat C" data-a=".05" data-b=".25"><h2>Then you speak.</h2><p>The way you would to a typist, full stops and all.</p></div>
+<div class="beat C low" data-a=".42" data-b=".74"><p class="sub" style="color:var(--ink)">And the number you said is the number that stays.</p></div>
+</div></section>
+<style>
+.dict{background:#e6eaec}.dict .w{padding-block:64px 104px}.dict .head{display:grid;gap:12px;margin-bottom:24px}.dict .head p{font-size:21px;color:var(--mute)}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}.pick button{min-height:44px;padding:8px 20px;border-radius:12px;border:1px solid #b9c1c7;font-weight:700;cursor:pointer;background:linear-gradient(#fdfdfe,#f1f3f5 55%,#dadfe3);box-shadow:0 3px 0 #a9b1b8}.pick [aria-pressed=true]{transform:translateY(3px);box-shadow:inset 0 2px 5px rgba(13,16,19,.25);background:#d5dadd}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px rgba(13,16,19,.18)}
+.heard{background:var(--film);color:#fff;padding:30px;display:flex;flex-direction:column;gap:22px;min-height:440px}.orb{width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff,#a9c1e3 38%,#1f3a5f 82%);box-shadow:0 0 26px rgba(169,193,227,.45)}
+.heard p{font-family:var(--d);font-variant-numeric:lining-nums;font-size:clamp(24px,2.5vw,33px);line-height:1.25}.heard p span{opacity:.22;transition:opacity .2s}.heard p .on{opacity:1}
+.page{background:#fff;padding:36px 40px}.page h3{text-align:center;margin-bottom:22px}.page dl{margin:0;display:grid;gap:12px}.page dl div{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;opacity:0;transform:translateY(8px);transition:.35s}.page dl .on{opacity:1;transform:none}.page dt{font-weight:700}.page dd{margin:0}
+.hl{padding:.08em .3em;border-radius:.5em .2em .6em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone;background:linear-gradient(100deg,rgba(242,183,5,.1),rgba(242,183,5,.75) 3%,rgba(242,183,5,.4) 50%,rgba(242,183,5,.7) 97%,rgba(242,183,5,.1))}
+.sg{border-bottom:2px dashed #b06a00;color:#7a4900}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}.facts p{color:var(--mute);margin-top:8px}
+@media(max-width:860px){.two,.facts{grid-template-columns:minmax(0,1fr)}.heard{min-height:0}.page{padding:28px 20px}.page dl div{grid-template-columns:minmax(0,1fr);gap:0}.dict .w{padding-block:72px}}
+.dict.solid{padding-block:72px 110px}.dict .w{padding-block:0}.heard p{max-width:none}</style>
+<section class="solid dict"><div class="w"><div class="head"><h2>Say the findings. Check the report.</h2><p>Your words become a structured report in both products, and you stay the one who signs it.</p></div><div class="pick" id="pick" role="group" aria-label="Example"></div>
+<div class="two"><div class="heard"><div class="orb" aria-hidden="true"></div><p id="heard"></p><span class="small" style="color:#aeb6bc;margin-top:auto">Illustrated example, not a real patient</span></div>
+<div class="page"><h3 id="rT"></h3><dl id="rep"></dl></div></div>
+<div class="facts"><div><h3>Your numbers, kept</h3><p><span class="hl">Highlighted</span> values here came from the voice. On iPhone, a number you said that the draft dropped is flagged.</p></div><div><h3>Suggestions, marked</h3><p>On iPhone, a line you did not say is <span class="sg">marked for you to confirm</span>, never slipped in quietly.</p></div><div><h3>On your own machine</h3><p>Speech recognition and the built-in report model run on the Mac or iPhone after a one-time download.</p></div></div>
+</div></section>
+
+<style>
+.deep{background:#0b0e12;color:#fff;position:relative;overflow:hidden}.peel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);align-items:center}
+.peel .t{display:grid;gap:22px;padding:96px 24px 96px max(24px,calc((100vw - 1192px)/2));z-index:1}.peel .t p{color:#c3cacf;font-size:21px}
+.lay{position:relative;aspect-ratio:1/1;max-height:900px;justify-self:end;width:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%);mask-image:linear-gradient(90deg,transparent,#000 18%);touch-action:pan-y;cursor:ew-resize}.lay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lay i{position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 14px rgba(0,0,0,.7);pointer-events:none}
+.rng label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:6px}input[type=range]{width:100%;height:44px;accent-color:#a9c1e3;margin:0}
+.rng div{display:flex;justify-content:space-between;font-size:17px;color:#aeb6bc}
+.pel{position:relative}.pel img{width:100%;min-height:420px;object-fit:cover}.pel div{position:absolute;left:max(24px,calc((100vw - 1192px)/2));bottom:36px;max-width:430px;padding:20px 24px;background:rgba(11,14,18,.82);border-radius:14px}.pel p{color:#d5dadd;font-size:18px;margin-top:6px}
+@media(max-width:940px){.peel{grid-template-columns:minmax(0,1fr)}.peel .t{padding:72px 24px 32px}.lay{-webkit-mask-image:none;mask-image:none}.pel div{position:static;max-width:none;border-radius:0}.pel img{min-height:0}}
+.deep.solid{padding:0;overflow:clip}.gl .scrub{height:280vh}.gl .scrub .peel{position:sticky;top:0;height:100vh;height:100svh}.gl .lay{height:100%;max-height:none;aspect-ratio:auto}.pel{overflow:hidden}.pel img{transform-origin:50% 60%;will-change:transform}@media(max-width:940px){.gl .scrub .peel{grid-template-rows:auto minmax(0,1fr);align-items:stretch}.peel .t{padding:84px 20px 16px;gap:12px}.peel .t p{font-size:16px}}</style>
+<section id="render" class="solid deep"><div class="scrub" id="scrub"><div class="peel"><div class="t"><h2>Peel the scan back to bone.</h2><p>Cinematic 3D lights the CT like an object on a table. Move from muscle to see-through skin to bone on the same view, change the colours on the curve, and export a picture or video.</p>
+<div class="rng"><label for="peel"><span>Layer</span><output id="pO">Muscles</output></label><input type="range" id="peel" min="0" max="200" value="62"><div><span>Muscles</span><span>See-through skin</span><span>Bone</span></div></div>
+<p class="small">Rendered in Radiologia Suite from CT. For illustration and teaching; read and measure on the source slices.</p></div>
+<div class="lay" id="lay"><img src="img/layer-bone.webp" alt="3D render of the skull and neck, bone layer" loading="lazy"><img src="img/layer-skin.webp" alt="" loading="lazy" id="l1"><img src="img/layer-muscle.webp" alt="Muscle layer of the same view" loading="lazy" id="l0"><i id="ln"></i></div></div>
+</div><div class="pel"><img src="img/pelvis.webp" alt="3D render of a bony pelvis with a large bladder stone" loading="lazy" width="1920" height="1080"><div><h3>The picture the referrer remembers</h3><p>A large bladder stone, seen the way the surgeon will meet it. One click sends the render into the report.</p></div></div></section>
+
+<section id="phone" class="stage day" data-stage="3" style="--h:640vh"><div class="pin">
+<div class="beat" data-a=".03" data-b=".246"><span class="sub" style="color:var(--navy)">Coming soon to the App Store</span><h2 style="color:var(--navy)">The same habit, in your pocket.</h2><p>Radiologia for iPhone takes a case from the clinical slip to a report you can send.</p><img class="fb" src="img/app-home.webp" alt="Radiologia for iPhone, home screen" style="width:240px"></div>
+<div class="beat" data-a="0.270" data-b="0.404"><span class="sub">Capture</span><h2>Point it at the slip.</h2><p>Name, age and the clinical question are read off the page, on the phone.</p><img class="fb" src="img/app-capture.webp" alt="Radiologia app: Capture" loading="lazy" style="width:240px"></div><div class="beat" data-a="0.428" data-b="0.562"><span class="sub">Dictate</span><h2>Talk while you scan.</h2><p>Say all the findings in one go. The words stay large enough to read from the probe.</p><img class="fb" src="img/app-dictate.webp" alt="Radiologia app: Dictate" loading="lazy" style="width:240px"></div><div class="beat" data-a="0.586" data-b="0.720"><span class="sub">Review</span><h2>It shows its doubts.</h2><p>Your numbers are highlighted. A line you did not say is marked for you to confirm.</p><img class="fb" src="img/app-review.webp" alt="Radiologia app: Review" loading="lazy" style="width:240px"></div><div class="beat" data-a="0.744" data-b="0.860"><span class="sub">Send</span><h2>Out before the next patient.</h2><p>Sign, and share a PDF on your letterhead or a Word file you can edit.</p><img class="fb" src="img/app-send.webp" alt="Radiologia app: Send" loading="lazy" style="width:240px"></div></div></section>
+<style>
+.app{background:var(--cream);color:#1b1d21}.app .w{padding-block:72px 104px}.ag{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:center}
+.app h2{color:var(--navy)}.soon{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:5px 16px;font-weight:700;font-size:17px;justify-self:start}
+.at{display:grid;gap:20px}.at>p{font-size:21px;color:#55595f}.ol{list-style:none;margin:8px 0 0;padding:0}.ol button{width:100%;display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;text-align:left;background:none;border:0;border-top:1px solid #d9d3c6;padding:16px 0;cursor:pointer}.ol b{font-family:var(--d);font-weight:500;font-size:23px;line-height:1.2}.ol span{color:#55595f}.ol [aria-current=true]{border-top-color:var(--navy);box-shadow:inset 0 3px 0 var(--navy)}.ol [aria-current=true] b{color:var(--navy)}
+.ph{display:flex;justify-content:center;align-items:flex-start;gap:5%}.ph .phone{width:44%;padding:1.1%}.ph .phone+.phone{margin-top:12%}
+.learn{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:80px;border-radius:20px;overflow:hidden;background:var(--navy);color:#fff}.learn div{padding:28px 26px}.learn p{color:#cfdbec;font-size:18px;margin-top:8px}
+@media(max-width:940px){.ag{grid-template-columns:minmax(0,1fr)}.learn{grid-template-columns:repeat(2,minmax(0,1fr))}.app .w{padding-block:72px}}
+@media(max-width:600px){.learn{grid-template-columns:minmax(0,1fr)}.ol button{grid-template-columns:minmax(0,1fr);gap:2px}}
+.app.solid{padding-block:72px 96px}.app .w{padding-block:0}.app .learn{margin-top:36px}.app h2{color:var(--navy)}</style>
+<section class="solid app"><div class="w"><h2>And when the list is done, study.</h2><div class="learn"><div><h3>Spotters</h3><p>One image, one answer. Practice, streak or timed, the way exams run.</p></div><div><h3>Case library</h3><p>Your own teaching file, in folders by system, shared as PDF.</p></div><div><h3>Radio-anatomy</h3><p>Scroll a labelled CT, then turn the same anatomy in 3D.</p></div><div><h3>Fetal medicine</h3><p>Scan checklists, twins, z-scores and syndrome patterns.</p></div></div>
+<p class="small" style="margin-top:20px">App screens shown with demo content. Final screens may differ at launch.</p></div></section>
+
+<section id="plans" class="stage day" data-stage="4" style="--h:230vh"><div class="pin"><div class="beat C" data-a=".13" data-b=".6" style="--t:1"><h2 class="sr">Radiologia</h2></div></div></section>
+<style>
+.plans{background:var(--paper)}.plans .w{padding-block:64px 88px}.plans .head{display:grid;gap:12px;margin-bottom:32px}
+.pr{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;margin-bottom:28px}
+.pr .id{padding:36px 32px;display:flex;flex-direction:column;gap:14px}.pr .id h3{font:500 38px/1.05 var(--d)}.pr .id p{font-size:18px}.pr.s .id{background:#141618;color:#fff}.pr.s .id p{color:#c3cacf}.pr.a .id{background:var(--navy);color:#fff}.pr.a .id p{color:#cfdbec}
+.ps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pr.a .ps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl{padding:36px 28px 32px;display:flex;flex-direction:column;gap:8px;border-left:1px solid var(--line)}.pl:first-child{border-left:0}.pl>span{font-weight:700}.pl .p{font-family:var(--d);font-variant-numeric:lining-nums;font-size:clamp(38px,3.9vw,54px);line-height:1;white-space:nowrap}.pl .p small{font:500 .5em var(--d);vertical-align:.42em;margin-right:.08em}.pl p{color:var(--mute);font-size:18px;line-height:1.45;margin-bottom:16px}.pl .btn{margin-top:auto;padding-inline:14px;text-align:center}
+.pl.best{background:#eef1ff}
+.ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin-top:64px}.ask h3{margin-bottom:8px}.ask p{color:var(--mute)}
+@media(max-width:940px){.pr{grid-template-columns:minmax(0,1fr)}.plans .w{padding-block:72px}}
+@media(max-width:640px){.ps,.pr.a .ps,.ask{grid-template-columns:minmax(0,1fr)}.pl{border-left:0;border-top:1px solid var(--line);padding:26px 24px}}
+.plans.solid{padding:0}</style>
+<section id="prices" class="solid plans"><div class="w"><div class="head"><h2>Plain prices.</h2><p style="font-size:20px;color:var(--mute)">Every plan of a product has all of its features. You only choose how long.</p></div><div class="pr s"><div class="id"><h3>Radiologia Suite</h3><p>The workstation, for Macs with Apple silicon.</p><p>Worklist, viewer, MPR, cinematic 3D, dictation, reports, typist mode, print and teaching file.</p></div><div class="ps">
+<div class="pl"><span>Monthly</span><div class="p"><small>₹</small>1,999</div><p>per month</p><a class="btn" data-buy="suite-monthly">Choose monthly</a></div>
+<div class="pl"><span>Yearly</span><div class="p"><small>₹</small>19,999</div><p>per year. ₹3,989 less than twelve monthly payments.</p><a class="btn" data-buy="suite-yearly">Choose yearly</a></div>
+<div class="pl best"><span>Five years</span><div class="p"><small>₹</small>89,000</div><p>for five years, or ₹17,800 a year. ₹10,995 less than five yearly payments.</p><a class="btn f" data-buy="suite-5year">Choose five years</a></div></div></div>
+<div class="pr a"><div class="id"><h3>Radiologia</h3><p>The app, for iPhone. Coming soon to the App Store.</p><p>Dictation, reports, companions, spotters, case library and DICOM viewer.</p></div><div class="ps">
+<div class="pl"><span>Monthly</span><div class="p"><small>₹</small>799</div><p>per month, from launch</p><a class="btn" data-buy="app-monthly">Tell me at launch</a></div>
+<div class="pl"><span>Yearly</span><div class="p"><small>₹</small>7,999</div><p>per year, from launch. ₹1,589 less than twelve monthly payments.</p><a class="btn" data-buy="app-yearly">Tell me at launch</a></div></div></div>
+<p class="small">To order or ask, write to <a href="mailto:support@radiologia.in">support@radiologia.in</a>. The Suite and the app are separate plans.</p>
+<div class="ask"><div><h3>Where do my studies live?</h3><p>On your machine. The Suite keeps its library, reports and settings on your Mac; the app keeps cases and drafts on your iPhone. The two do not share data.</p></div>
+<div><h3>Does it work offline?</h3><p>Yes, once the speech and report models have been downloaded. Fetching from PACS or a server link needs your network.</p></div>
+<div><h3>Will it connect to my PACS?</h3><p>The Suite receives from and queries DICOM servers, and imports folders, files, drives and web links.</p></div>
+<div><h3>Is it a medical device?</h3><p>No. Neither product is a certified medical device. They are drafting, teaching and reference aids for qualified clinicians, who check and sign every report.</p></div></div>
+</div></section>
+
+<style>
+.foot .w{padding-block:88px 240px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:end}.foot img{width:min(100%,520px);filter:invert(1)}.foot .l{display:grid;gap:22px}.foot .l p{font-size:21px;color:#c3cacf}.foot nav{display:flex;flex-wrap:wrap;gap:6px 26px}.foot nav a{min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+@media(max-width:860px){.foot .w{grid-template-columns:minmax(0,1fr)}}
+.foot{position:relative;z-index:2}</style>
+<footer class="film foot"><div class="w"><div class="l"><img src="img/wordmark.svg" alt="Radiologia"><p>Designed and built at the console by Dr. Yash Heda, MD Radio-Diagnosis, consultant radiologist in Mumbai, trained in advanced ultrasonography and fetal medicine.</p></div>
+<div><nav aria-label="Footer"><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a><a href="support/index.html">Support</a><a href="mailto:support@radiologia.in">support@radiologia.in</a></nav><p class="small">© 2027 Tekhnologia. Radiologia and Radiologia Suite are products of Tekhnologia.</p></div></div></footer>
+<style>
+.con{position:fixed;inset-inline:0;bottom:0;z-index:20;padding:0 12px 8px;display:flex;justify-content:center;pointer-events:none;perspective:2600px;perspective-origin:50% 0;transition:transform .35s}
+.pod{pointer-events:auto;width:100%;max-width:1030px;border-radius:34px 34px 26px 26px;padding:10px 12px 10px;border:1px solid #b9c1c7;background:repeating-linear-gradient(0deg,rgba(13,16,19,.026) 0 1px,transparent 1px 3px),linear-gradient(#fdfdfe,#eef1f2 58%,#dde2e5);box-shadow:inset 0 2px 0 #fff,inset 0 -18px 26px rgba(13,16,19,.09),0 3px 0 #d5dadd,0 6px 0 #c3cacf,0 10px 0 #98a1a8,10px 30px 40px rgba(13,16,19,.38);transform:rotateX(14deg);transform-origin:50% 100%;color:var(--ink)}
+.gls{display:flex;align-items:center;gap:8px 18px;padding:3px 6px 3px 20px;border-radius:24px 24px 12px 12px;background:linear-gradient(#07090b,#161a1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 0 1.5px #c3cacf;color:#e6eaec;font-size:16px;line-height:1.3}.gls b{white-space:nowrap}.gls .bar{flex:1;height:3px;border-radius:2px;background:#2a3036}.gls .bar i{display:block;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,#7c858c,#fff)}.gls #dl{white-space:nowrap;color:#d5dadd;font-variant-numeric:tabular-nums}.gls button{background:#262c32;border:1px solid #4a535b;border-radius:18px;min-height:32px;padding:2px 14px;cursor:pointer;font-weight:600}
+.row{display:flex;align-items:center;justify-content:center;gap:12px;padding:8px 4px 10px}
+.k{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;height:44px;border-radius:13px;border:1px solid #b9c1c7;text-decoration:none;cursor:pointer;font-size:15px;font-weight:700;letter-spacing:.03em;padding:0;color:var(--ink);background:radial-gradient(ellipse 80% 55% at 50% 0,#fff,transparent),linear-gradient(#fdfdfe,#f1f3f5 55%,#dadfe3);box-shadow:inset 0 2px 0 #fff,inset 0 -5px 8px rgba(13,16,19,.1),0 2px 0 #cdd3d7,0 4px 0 #b4bcc2,0 7px 0 #868f96,0 8px 2px rgba(13,16,19,.5),5px 16px 16px rgba(13,16,19,.28);transition:transform .12s,box-shadow .12s}
+.k::before{content:"";width:26px;height:4px;border-radius:3px;background:#aeb6bc}.k.nl::before{display:none}.k:active,.k.on{transform:translateY(5px);box-shadow:inset 0 2px 4px rgba(13,16,19,.18),0 1px 0 #b4bcc2,0 2px 0 #868f96,0 3px 2px rgba(13,16,19,.5)}.k.on::before{background:#fff;box-shadow:0 0 8px 3px #fff,0 0 2px 1px #8c959c}
+.keys{display:grid;grid-template-columns:repeat(6,82px);gap:8px}
+.sel,.nx{width:62px}.sel{border-radius:24px 11px 11px 24px}.nx{border-radius:11px 24px 24px 11px}
+.ring{width:82px;height:82px;border-radius:50%;margin:-4px -4px;display:grid;place-items:center;background:conic-gradient(from 200deg,#fff,#8f989f,#f4f6f7,#6f7880,#fff,#a9b1b8,#eef1f2,#7c858c,#fff);box-shadow:0 3px 0 #868f96,6px 14px 16px rgba(13,16,19,.42)}
+.ball{width:62px;height:62px;border:0;border-radius:50%;padding:0;position:relative;overflow:hidden;cursor:grab;touch-action:none;background:radial-gradient(circle at 36% 28%,#fff,#f7f9fa 20%,#dfe4e7 46%,#aab2b9 74%,#6c757d);box-shadow:0 0 0 5px #fff,0 0 10px 7px rgba(13,16,19,.3)}
+.ball::before{content:"";position:absolute;inset:0;border-radius:50%;opacity:.8;background-image:radial-gradient(ellipse,rgba(13,16,19,.17),transparent 60%),radial-gradient(ellipse,rgba(255,255,255,.8),transparent 58%),radial-gradient(ellipse,rgba(13,16,19,.12),transparent 62%);background-size:96px 78px,122px 104px,84px 136px;background-position:var(--a,0 0),var(--b,40px 30px),var(--c,20px 60px)}
+.ball::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -9px -12px 17px rgba(13,16,19,.36),inset 5px 6px 10px rgba(255,255,255,.95);background:radial-gradient(ellipse 36% 24% at 38% 24%,#fff,transparent)}
+.dial{display:grid;grid-template-columns:38px 64px 38px 74px;gap:8px;align-items:center}.dial .ar{font-size:22px}
+.knob{width:62px;height:62px;justify-self:center;border:0;border-radius:50%;padding:0;cursor:grab;touch-action:none;display:grid;place-items:center;background:repeating-conic-gradient(from -2deg,#6f7880 0 4deg,transparent 4deg 30deg),#eceff1}.knob span{position:relative;width:44px;height:44px;border-radius:50%;background:conic-gradient(#fff,#c6cdd2,#fff,#b4bcc2,#fff,#c6cdd2,#fff);box-shadow:0 2px 0 #b4bcc2,0 5px 0 #98a1a8,3px 11px 10px rgba(13,16,19,.45);transition:transform .25s cubic-bezier(.3,1.5,.5,1)}.knob span::after{content:"";position:absolute;left:20px;top:4px;width:4px;height:12px;border-radius:2px;background:#3a424a}
+.con.st .row{display:none}.con.st .pod{max-width:620px;border-radius:26px;transform:none}.con.st .gls{border-radius:18px}
+@media(max-width:1080px){.sel,.dial .ar,.fz{display:none!important}.dial{grid-template-columns:64px}.keys{grid-template-columns:repeat(6,minmax(0,76px))}}
+@media(max-width:800px){.con{padding:0 8px 8px}.nx{display:none}.pod{border-radius:24px;transform:none}.keys{flex:1;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 7px}.gls .bar{display:none}.gls{justify-content:space-between;padding-left:16px}}
+</style>
+<nav class="con" id="con" aria-label="Console"><div class="pod">
+<div class="gls"><b id="cn">Desk</b><span class="bar"><i id="pg"></i></span><span id="dl" aria-live="polite"></span><button id="stow" aria-expanded="true">Stow</button></div>
+<div class="row"><div class="keys" id="keys"></div>
+<button class="k nl sel" id="sel" aria-label="Select: go to the next step">Select</button>
+<div class="ring"><button class="ball" id="ball" aria-label="Trackball. Drag or use the arrow keys to turn the 3D model."></button></div>
+<a class="k nl nx" id="nx" href="#workflow">Next</a>
+<div class="dial"><button class="k nl ar" id="dm" aria-label="Dial back">‹</button><button class="knob" id="knob" role="slider" aria-label="Dial" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><span id="kn"></span></button><button class="k nl ar" id="dp" aria-label="Dial forward">›</button><button class="k nl fz" id="fz" aria-pressed="false">Freeze</button></div>
+</div></div></nav>
+<script src="site.js"></script>
+</body></html>
